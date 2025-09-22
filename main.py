@@ -3,14 +3,18 @@ import faiss
 import pickle
 import numpy as np
 from sentence_transformers import SentenceTransformer
+import os
 
-INDEX_FILE = "data/faiss_index.bin"
-METADATA_FILE = "data/metadata.pkl"
+INDEX_FILE = os.path.join("data", "faiss_index.bin")
+METADATA_FILE = os.path.join("data", "metadata.pkl")
 
-print("🔄 Loading index and model...")
+print("🔄 Loading model...")
 model = SentenceTransformer("all-MiniLM-L6-v2")
-index = faiss.read_index(INDEX_FILE)
 
+print("🔄 Loading FAISS index (memory-mapped)...")
+index = faiss.read_index(INDEX_FILE, faiss.IO_FLAG_MMAP)
+
+print("🔄 Loading metadata...")
 with open(METADATA_FILE, "rb") as f:
     data = pickle.load(f)
 
